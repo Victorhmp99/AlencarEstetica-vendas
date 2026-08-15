@@ -266,11 +266,12 @@ a { text-decoration: none; color: inherit; }
 
 .hero-media { position: relative; }
 .hero-photo-frame {
-  aspect-ratio: 0.85;
+  aspect-ratio: 3/4;
   overflow: hidden;
   box-shadow: var(--shadow-soft);
   position: relative;
 }
+.hero-photo-frame img { object-position: center top; }
 .hero-orbit {
   position: absolute;
   top: -34px; right: -34px;
@@ -565,7 +566,7 @@ a { text-decoration: none; color: inherit; }
 .site-footer { background: var(--dark-deep); color: rgba(247,242,234,0.65); padding-top: 64px; }
 .footer-inner {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: 1fr 1fr;
   gap: 32px;
   align-items: start;
   padding-bottom: 44px;
@@ -634,18 +635,23 @@ a { text-decoration: none; color: inherit; }
 
   .btn { width: 100%; padding: 15px 22px; font-size: 14.5px; }
   .btn-lg { padding: 16px 24px; font-size: 15px; }
-  .hero-cta-row { flex-direction: column; gap: 12px; margin-bottom: 32px; }
+  .hero-cta-row { flex-direction: column; align-items: center; gap: 12px; margin-bottom: 26px; }
   .hero-cta-row .btn { width: 100%; }
   .cta-final-row { flex-direction: column; }
   .cta-final-row .btn { width: 100%; }
 
-  .hero-inner { padding-top: 36px; padding-bottom: 60px; gap: 36px; }
-  .hero h1 { font-size: clamp(26px, 7vw, 32px); }
-  .hero-lead { font-size: 15.5px; margin-bottom: 28px; }
-  .hero-photo-frame { max-width: 100%; }
+  /* Hero mobile: foto menor no topo + headline em destaque na primeira dobra, tudo centralizado */
+  .hero-inner { padding-top: 24px; padding-bottom: 52px; gap: 22px; }
+  .hero-copy { text-align: center; }
+  .hero .eyebrow { justify-content: center; }
+  .hero h1 { font-size: clamp(28px, 8.4vw, 36px); font-weight: 600; margin-bottom: 16px; }
+  .hero-lead { font-size: 15.5px; margin: 0 auto 24px; }
+  .hero-photo-frame { max-width: 220px; margin: 0 auto; }
   .hero-orbit { display: none; }
-  .hero-trust { gap: 10px; }
-  .trust-badge { padding: 10px 16px; }
+  .hero-trust { gap: 8px; justify-content: center; flex-wrap: nowrap; }
+  .trust-badge { padding: 8px 10px; align-items: center; text-align: center; flex: 1 1 0; min-width: 0; }
+  .trust-badge-label { font-size: 8.5px; }
+  .trust-badge-value { font-size: 11.5px; }
 
   .dores-grid { grid-template-columns: 1fr; }
   .dor-item { padding: 22px 18px; flex-direction: row; align-items: center; gap: 16px; }
