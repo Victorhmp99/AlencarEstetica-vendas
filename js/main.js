@@ -62,8 +62,14 @@
       return dot;
     });
 
+    // Rola o próprio carrossel, e não a página. scrollIntoView() servia aqui
+    // antes, mas ele sobe pelos ancestrais e arrasta a janela junto — a tela
+    // pulava a cada clique na seta. O delta é medido na hora porque os slides
+    // têm larguras diferentes (foto quadrada de antes|depois x fotos verticais).
+    var reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function scrollToSlide(i) {
-      slides[i].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+      var delta = slides[i].getBoundingClientRect().left - track.getBoundingClientRect().left;
+      track.scrollTo({ left: track.scrollLeft + delta, behavior: reduzMovimento ? "auto" : "smooth" });
     }
 
     function activeIndex() {
