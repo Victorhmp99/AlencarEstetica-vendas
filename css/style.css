@@ -406,8 +406,13 @@ a { text-decoration: none; color: inherit; }
 /* ===== Full Face ===== */
 .fullface-inner { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: center; }
 .fullface-photo-frame { aspect-ratio: 9/16; overflow: hidden; border-radius: var(--radius-lg); box-shadow: var(--shadow-soft); position: relative; }
-.atendimento-photo { aspect-ratio: 4/5; }
-.fullface-carousel { max-width: 340px; margin: 0 auto; }
+/* 3/4 é a proporção nativa das fotos de atendimento e do ambiente (960x1280
+   e 1050x1400), então a moldura encaixa exata e nada é cortado. */
+.atendimento-photo { aspect-ratio: 3/4; }
+.fullface-carousel { max-width: 400px; margin: 0 auto; }
+/* Envolve só as fotos: é aqui que os cantos dourados e as setas se ancoram,
+   para não abraçarem também os pontinhos que ficam abaixo. */
+.carousel-frame { position: relative; }
 .fullface-carousel .carousel-slide { flex-basis: 100%; }
 .fullface-carousel .carousel-track { gap: 0; }
 .fullface-text { font-size: 16px; color: var(--ink-soft); margin-bottom: 26px; }

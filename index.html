@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#0E2A47">
-<link rel="stylesheet" href="css/style.css?v=12">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
 
@@ -62,7 +62,7 @@
       <div class="frame-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <!-- FOTO REAL: retrato da Dra. Amanda -->
       <div class="hero-photo-frame placeholder-photo" data-placeholder-label="Foto da Dra. Amanda">
-        <img src="assets/img/hero-doutora.jpg?v=2" alt="Dra. Amanda Alencar" onerror="this.parentElement.classList.add('is-empty')">
+        <img src="assets/img/hero-doutora.jpg?v=3" alt="Dra. Amanda Alencar" onerror="this.parentElement.classList.add('is-empty')">
       </div>
       <div class="hero-orbit" aria-hidden="true"></div>
     </div>
@@ -124,10 +124,29 @@
 <section class="section section-fullface" id="atendimento" data-reveal>
   <div class="container fullface-inner">
     <div class="fullface-media">
-      <div class="frame-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-      <!-- FOTO REAL: ambiente da clínica -->
-      <div class="fullface-photo-frame atendimento-photo placeholder-photo" data-placeholder-label="Foto do ambiente da clínica">
-        <img src="assets/img/ambiente.jpg" alt="Ambiente da Alencar Estética" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
+      <!-- FOTOS REAIS: a Dra. Amanda atendendo, e o ambiente da clínica.
+           carousel-force: aqui só cabe uma foto por vez em qualquer largura,
+           então os controles ficam sempre visíveis.
+           Os cantos dourados moram no .carousel-frame (e não no .fullface-media)
+           para emoldurarem só a foto, sem envolver os pontinhos de baixo. -->
+      <div class="carousel fullface-carousel carousel-force" data-carousel>
+        <div class="carousel-frame">
+        <div class="frame-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        <div class="carousel-track" data-carousel-track>
+          <div class="carousel-slide fullface-photo-frame atendimento-photo placeholder-photo" data-placeholder-label="Dra. Amanda atendendo uma paciente">
+            <img src="assets/img/atendimento-1.jpg" alt="Dra. Amanda Alencar avaliando o rosto de uma paciente" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
+          </div>
+          <div class="carousel-slide fullface-photo-frame atendimento-photo placeholder-photo" data-placeholder-label="Dra. Amanda mostrando o resultado à paciente">
+            <img src="assets/img/atendimento-2.jpg" alt="Dra. Amanda Alencar mostrando o resultado para a paciente no espelho" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
+          </div>
+          <div class="carousel-slide fullface-photo-frame atendimento-photo placeholder-photo" data-placeholder-label="Foto do ambiente da clínica">
+            <img src="assets/img/ambiente.jpg" alt="Ambiente da Alencar Estética" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
+          </div>
+        </div>
+        <button class="carousel-btn carousel-prev" data-carousel-prev aria-label="Ver foto anterior">‹</button>
+        <button class="carousel-btn carousel-next" data-carousel-next aria-label="Ver próxima foto">›</button>
+        </div>
+        <div class="carousel-dots" data-carousel-dots></div>
       </div>
     </div>
     <div class="fullface-copy">
@@ -221,7 +240,7 @@
       <div class="frame-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <!-- FOTO REAL: retrato da Dra. Amanda Alencar -->
       <div class="doutora-photo placeholder-photo" data-placeholder-label="Retrato da Dra. Amanda Alencar">
-        <img src="assets/img/doutora.jpg?v=2" alt="Dra. Amanda Alencar" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
+        <img src="assets/img/doutora.jpg?v=3" alt="Dra. Amanda Alencar" loading="lazy" decoding="async" onerror="this.parentElement.classList.add('is-empty')">
       </div>
     </div>
     <div class="doutora-copy">
